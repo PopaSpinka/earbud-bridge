@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>earbud-bridge</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23d94f3d'/></svg>">
+</head>
+<body>
+<div class="app" id="app">
+<header class="top">
+  <div class="brand"><svg class="i"><use href="#i-headphones"/></svg> earbud-bridge</div>
+  <div class="pills" id="pills"></div>
+  <div class="top-actions">
+    <button class="ghost" id="lang" aria-label="Language">EN</button>
+    <button class="ghost" id="open-settings"><svg class="i"><use href="#i-settings"/></svg><span data-t="settings"></span></button>
+  </div>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<main class="grid">
+  <section class="col-left">
+    <div class="card">
+      <div class="seg" id="modes">
+        <button data-mode="memo"><svg class="i"><use href="#i-wave"/></svg><span data-t="memo"></span></button>
+        <button data-mode="dictation"><svg class="i"><use href="#i-text"/></svg><span data-t="dictation"></span></button>
+        <button data-mode="assistant"><svg class="i"><use href="#i-spark"/></svg><span data-t="assistant"></span></button>
+      </div>
+      <p class="mode-hint" id="mode-hint"></p>
+      <div class="talk">
+        <button class="mic" id="mic" aria-label="Hold to talk"><svg class="i"><use href="#i-mic"/></svg></button>
+        <div class="meter"><div id="meter-fill"></div></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="label" data-t="sources"></div>
+      <div class="sources" id="sources">
+        <div class="src" data-src="screen"><svg class="i"><use href="#i-pointer"/></svg><div><b data-t="src_screen"></b><small data-t="src_screen_hint"></small></div></div>
+        <div class="src" data-src="earbuds"><svg class="i"><use href="#i-headphones"/></svg><div><b data-t="src_earbuds"></b><small data-t="src_earbuds_hint"></small></div></div>
+        <div class="src" data-src="esp32"><svg class="i"><use href="#i-cpu"/></svg><div><b>ESP32</b><small data-t="src_esp32_hint"></small></div></div>
+        <div class="src" data-src="keyboard"><svg class="i"><use href="#i-keyboard"/></svg><div><b data-t="src_keyboard"></b><small data-t="src_keyboard_hint"></small></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label" data-t="pipeline"></div>
+      <ol class="steps" id="steps">
+        <li data-step="mic"><span class="dot"></span><span class="name" data-t="step_mic"></span><span class="detail"></span></li>
+        <li data-step="stt"><span class="dot"></span><span class="name" data-t="step_stt"></span><span class="detail"></span></li>
+        <li data-step="mid"><span class="dot"></span><span class="name" id="step-mid-name"></span><span class="detail"></span></li>
+        <li data-step="tts"><span class="dot"></span><span class="name" data-t="step_tts"></span><span class="detail"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="col-right card feed-card">
+    <div class="feed-head">
+      <b data-t="feed"></b>
+      <span class="muted small" data-t="local"></span>
+      <button class="ghost small" id="clear" data-t="clear"></button>
+    </div>
+    <div class="feed" id="feed"></div>
+    <form class="ask" id="ask">
+      <input id="ask-text" autocomplete="off">
+      <button type="submit" class="primary"><svg class="i"><use href="#i-send"/></svg></button>
+    </form>
+  </section>
+</main>
+
+<section class="settings" id="settings" hidden>
+  <div class="settings-head"><b data-t="settings"></b><button class="ghost small" id="close-settings">✕</button></div>
+  <div class="settings-body">
+    <div class="settings-grid" id="settings-form"></div>
+    <details class="log"><summary data-t="journal"></summary><pre id="log"></pre></details>
+  </div>
+</section>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z M5 10a7 7 0 0 0 14 0 M12 17v4 M8 21h8"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M15 15a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z M4 15v-3a8 8 0 0 1 16 0v3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M3 10h2 M3 14h2 M10 3v2 M14 3v2 M21 10h-2 M21 14h-2 M14 21v-2 M10 21v-2"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M6 10h0 M10 10h0 M14 10h0 M18 10h0 M7 14h10"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M7 7l5 13 2-6 6-2z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M14 4v4 M8 10v4 M16 16v4"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2 M7 8v8 M11 5v14 M15 9v6 M19 11v2"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14 M16 5v14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h11v11H8z M5 16V5h11"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+<script src="/static/app.js"></script>
+</body>
+</html>
