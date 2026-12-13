@@ -33,6 +33,7 @@ Everything runs on your computer and is free: speech recognition (Whisper), the 
 - [How it works](#how-it-works)
 - [Development](#development)
 - [Legal](#legal)
+- [Support the project](#support-the-project)
 - [License](#license)
 
 ## What it does
@@ -365,6 +366,14 @@ not include them:
 | Ollama models | per model: Qwen3 Apache-2.0, Gemma under the Gemma Terms of Use |
 
 If you distribute a product that bundles piper-tts, the GPL applies to that combination.
+
+## Support the project
+
+earbud-bridge is free and open source. If you'd like to say thanks and help it grow, you can
+support it through [GitHub Sponsors](https://github.com/sponsors/PopaSpinka) (monthly or once,
+any amount), on [Buy Me a Coffee](https://buymeacoffee.com/popaspinka) (by card, no account
+needed) or on [Boosty](https://boosty.to/popaspinka). The **Sponsor** button at the top of this
+page on GitHub leads there too.
 
 ## License
 
